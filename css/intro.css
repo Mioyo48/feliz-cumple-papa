@@ -1,0 +1,72 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%; width: 100%;
+  overflow: hidden;
+  background: #030308;
+  font-family: 'Georgia', serif;
+  color: #fff;
+  touch-action: manipulation;
+}
+
+canvas#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#center {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  gap: 40px;
+}
+
+#orb {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9e6, #f5c842 30%, #e8820c 65%, #8b1a00);
+  box-shadow:
+    0 0 30px 10px #f5c84288,
+    0 0 70px 30px #e8820c44,
+    0 0 120px 60px #8b1a0022;
+  animation: pulse 2.4s ease-in-out infinite;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+#orb:active { transform: scale(0.93); }
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 30px 10px #f5c84288, 0 0 70px 30px #e8820c44, 0 0 120px 60px #8b1a0022;
+  }
+  50% {
+    box-shadow: 0 0 50px 20px #f5c842bb, 0 0 100px 50px #e8820c66, 0 0 160px 80px #8b1a0033;
+  }
+}
+
+#label {
+  font-size: 14px;
+  color: #ffffff66;
+  font-style: italic;
+  letter-spacing: 1px;
+  animation: fadein 2s ease 1s both;
+}
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.08s ease;
+}
+#flash.go { opacity: 1; }

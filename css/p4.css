@@ -1,0 +1,66 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; width: 100%;
+  overflow: hidden;
+  background: #030f07;
+  font-family: 'Georgia', serif;
+  color: #d8f5de;
+  touch-action: manipulation;
+}
+
+canvas#bg { position: fixed; inset: 0; z-index: 0; }
+
+#content {
+  position: fixed; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 28px;
+  z-index: 3;
+  text-align: center;
+}
+
+.bubble {
+  font-size: 20px;
+  line-height: 1.55;
+  color: #c8f0cc;
+  opacity: 0;
+  transform: translateY(22px) scale(0.95);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.22,1,0.36,1);
+  max-width: 320px;
+}
+.bubble.big {
+  font-size: clamp(28px, 9vw, 38px);
+  color: #7dffaa;
+  font-weight: bold;
+  text-shadow: 0 0 24px #7dffaa44;
+  line-height: 1.2;
+}
+.bubble.sub { font-size: 17px; color: #88bb99; font-style: italic; }
+.bubble.show { opacity: 1; transform: none; }
+.hidden { opacity: 0; }
+
+#tap-zone {
+  position: fixed; bottom: 48px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0; transition: opacity 0.6s ease;
+}
+#tap-zone.show { opacity: 1; }
+#tap-txt {
+  font-size: 13px; color: #5acc77;
+  font-style: italic; letter-spacing: 1px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.4; } }
+
+#transition-out {
+  position: fixed; inset: 0;
+  background: #030f07;
+  opacity: 0; pointer-events: none; z-index: 20;
+  transition: opacity 0.4s ease;
+}
+#transition-out.go { opacity: 1; }

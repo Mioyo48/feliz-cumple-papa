@@ -1,0 +1,65 @@
+@import url('base.css');
+
+html, body { background: #110a17; }
+
+#bg { position: fixed; inset: 0; z-index: 0; }
+#hearts-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+.heart-fly { position: absolute; bottom: -50px; color: #f28a9a; opacity: .65; animation: float-up linear forwards; filter: drop-shadow(0 0 8px rgba(242, 138, 154, .45)); }
+@keyframes float-up { from { transform: translateY(0) rotate(-10deg) scale(.7); opacity: 0; } 18% { opacity: .75; } to { transform: translateY(-116vh) rotate(12deg) scale(1.15); opacity: 0; } }
+
+#content {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 40px, 720px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px 0 80px;
+}
+
+#content > #pre, #content > #words, #content > #bottom { display: none; }
+.final-letter { padding-top: 1px; }
+.final-letter .headline { color: #fff8ed; }
+.final-letter .headline::after { content: ' ♥'; color: #ed8191; font-family: Georgia, serif; font-size: .55em; vertical-align: 15%; }
+.final-intro { max-width: 590px; margin-top: 25px; color: rgba(255, 248, 237, .74); font-size: clamp(18px, 4vw, 22px); line-height: 1.65; }
+
+.letter-paper {
+  position: relative;
+  margin-top: 34px;
+  padding: 30px 28px 28px;
+  border: 1px solid rgba(255, 220, 232, .18);
+  border-radius: 25px;
+  background: linear-gradient(145deg, rgba(255, 236, 239, .12), rgba(255, 255, 255, .035));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .25);
+}
+
+.letter-paper::before { content: '✦'; position: absolute; top: 17px; right: 23px; color: #f0c875; font-size: 15px; }
+.letter-paper p { color: rgba(255, 239, 241, .79); font-size: 16px; line-height: 1.78; }
+.letter-paper p + p { margin-top: 17px; }
+.signature { display: grid; gap: 7px; margin-top: 27px; padding-top: 22px; border-top: 1px solid rgba(255, 220, 232, .13); color: #f0c875; font-family: 'Playfair Display', Georgia, serif; font-size: 23px; font-style: italic; }
+.signature strong { color: rgba(255, 239, 241, .66); font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; font-style: normal; font-weight: 400; line-height: 1.55; }
+
+#replay {
+  position: relative;
+  z-index: 4;
+  display: block;
+  margin: 22px auto 0;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 248, 237, .16);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 248, 237, .45);
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: .06em;
+  opacity: 0;
+  transition: opacity .8s ease, color .2s ease;
+}
+#replay.show { opacity: 1; }
+#replay:hover { color: #f0c875; }
+
+@media (max-width: 520px) {
+  #content { width: min(100% - 28px, 720px); }
+  .letter-paper { padding: 24px 20px 22px; }
+  .letter-paper p { font-size: 15px; }
+}

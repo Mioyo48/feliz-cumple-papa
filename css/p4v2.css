@@ -1,0 +1,52 @@
+@import url('base.css');
+
+html, body { background: #091610; }
+
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#content {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 40px, 720px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px 0 124px;
+}
+
+#content > #b1, #content > #b2, #content > #b3, #content > #b4, #content > #b5, #content > #b6 { display: none; }
+.chapter-content { padding-top: 1px; }
+
+.quote-card {
+  position: relative;
+  margin-top: 35px;
+  padding: 34px 28px 28px;
+  border: 1px solid rgba(144, 234, 159, .2);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(115, 224, 133, .13), rgba(255, 255, 255, .035));
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .18);
+}
+
+.quote-mark { position: absolute; top: 12px; left: 23px; color: #7dffaa; font-family: Georgia, serif; font-size: 64px; line-height: 1; opacity: .65; }
+.quote-card p { color: #dff9e1; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(23px, 5vw, 33px); line-height: 1.27; }
+.quote-signature { display: block; margin-top: 22px; color: rgba(197, 249, 203, .54); font-size: 12px; font-style: italic; letter-spacing: .03em; }
+
+.promise-list { display: grid; gap: 12px; margin-top: 20px; }
+.promise { display: flex; align-items: flex-start; gap: 13px; padding: 16px 17px; border-radius: 16px; background: rgba(125, 255, 170, .055); }
+.promise span { color: #7dffaa; font-size: 14px; }
+.promise p { color: rgba(216, 245, 222, .76); font-size: 15px; line-height: 1.5; }
+
+#tap-zone { position: fixed; z-index: 10; left: 50%; bottom: 26px; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+#tap-zone.show { opacity: 1; pointer-events: auto; }
+#tap-txt { display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px; border: 1px solid rgba(240, 200, 117, .42); border-radius: 999px; background: rgba(9, 22, 16, .78); color: #f0c875; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(10px); }
+#tap-txt::after { content: '→'; font-size: 17px; }
+#transition-out { position: fixed; inset: 0; z-index: 30; background: #f0c875; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+#transition-out.go { opacity: 1; }
+
+@media (max-width: 520px) {
+  #content { width: min(100% - 28px, 720px); }
+  .quote-card { padding: 31px 21px 23px; }
+}

@@ -1,0 +1,81 @@
+@import url('base.css');
+
+html, body { background: #1b1016; }
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: .9;
+}
+
+#content {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 40px, 720px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px 0 124px;
+}
+
+#content > #title, #content > #sub1, #content > #sub2, #content > #sub3, #content > #sorry { display: none; }
+.chapter-content { padding-top: 1px; }
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.lesson-card {
+  min-height: 215px;
+  padding: 20px 17px;
+  border: 1px solid rgba(255, 190, 170, .16);
+  border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 170, 150, .14), rgba(255, 255, 255, .035));
+}
+
+.lesson-card span {
+  color: #ed9b8d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.lesson-card h2 { margin-top: 28px; color: #ffe5d7; font-size: 22px; line-height: 1.05; }
+.lesson-card p { margin-top: 14px; color: rgba(255, 229, 215, .65); font-size: 13px; line-height: 1.55; }
+
+.apology-card {
+  margin-top: 14px;
+  padding: 25px;
+  border-left: 3px solid #e47d77;
+  border-radius: 0 22px 22px 0;
+  background: rgba(224, 105, 106, .11);
+}
+
+.apology-card p { color: rgba(255, 229, 215, .7); font-size: 14px; line-height: 1.6; }
+.apology-card strong { display: block; margin-top: 9px; color: #ffe2d2; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(23px, 5vw, 31px); font-weight: 500; line-height: 1.16; }
+
+#tap-zone {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+#tap-zone.show { opacity: 1; pointer-events: auto; }
+#tap-txt { display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px; border: 1px solid rgba(240, 200, 117, .42); border-radius: 999px; background: rgba(34, 17, 23, .77); color: #f0c875; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(10px); }
+#tap-txt::after { content: '→'; font-size: 17px; }
+#transition-out { position: fixed; inset: 0; z-index: 30; background: #f0c875; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+#transition-out.go { opacity: 1; }
+
+@media (max-width: 620px) {
+  #content { width: min(100% - 28px, 720px); }
+  .lessons-grid { grid-template-columns: 1fr; }
+  .lesson-card { min-height: auto; }
+  .lesson-card h2 { margin-top: 17px; }
+}

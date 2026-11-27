@@ -1,0 +1,106 @@
+html, body { background: #100b16; overflow: hidden; }
+
+#stars { position: fixed; inset: 0; z-index: 1; }
+
+.intro-shell {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 40px, 850px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-topline, .intro-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  color: rgba(255, 248, 237, 0.55);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.intro-topline span:last-child { color: #e8b65b; }
+
+.intro-copy {
+  width: min(100%, 640px);
+  margin: auto;
+  text-align: center;
+}
+
+.intro-kicker {
+  color: #e8b65b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.intro-copy h1 {
+  margin-top: 20px;
+  color: #fff8ed;
+  font-size: clamp(42px, 9vw, 74px);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+.intro-copy h1 em { color: #f0c875; font-style: normal; }
+
+.intro-lead {
+  width: min(100% - 20px, 520px);
+  margin: 24px auto 0;
+  color: rgba(255, 248, 237, .68);
+  font-size: clamp(16px, 3.7vw, 19px);
+  line-height: 1.65;
+}
+
+.intro-orb-wrap { margin-top: clamp(32px, 6vh, 58px); }
+
+#orb {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border: 1px solid rgba(255, 245, 208, .72);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fffef3 0 5%, #f7d478 24%, #e99542 53%, #873d47 100%);
+  box-shadow: 0 0 0 12px rgba(244, 193, 94, .06), 0 0 55px 20px rgba(238, 179, 72, .3), 0 0 125px 44px rgba(216, 107, 117, .14);
+  color: #fff5d3;
+  cursor: pointer;
+  animation: breathe 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#orb::before, #orb::after {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border: 1px solid rgba(240, 200, 117, .24);
+  border-radius: 50%;
+  animation: orbit 9s linear infinite;
+}
+
+#orb::after { inset: -42px; border-color: rgba(216, 107, 117, .16); animation-duration: 13s; animation-direction: reverse; }
+.orb-spark { font-size: 34px; text-shadow: 0 0 18px #fff3b1; }
+#orb:active { transform: scale(.94); }
+
+#label { margin-top: 34px; color: rgba(255, 248, 237, .58); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+.intro-footer { margin-top: clamp(40px, 8vh, 82px); color: rgba(255, 248, 237, .4); }
+
+#flash { position: fixed; inset: 0; z-index: 10; background: #fff4d0; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+#flash.go { opacity: 1; }
+
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+@media (max-width: 520px) {
+  .intro-shell { width: min(100% - 28px, 850px); padding-top: 22px; }
+  .intro-topline, .intro-footer { font-size: 8px; }
+  #orb { width: 98px; height: 98px; }
+  .orb-spark { font-size: 28px; }
+  #label { margin-top: 28px; }
+}
